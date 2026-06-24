@@ -1,4 +1,4 @@
-#include <istream>
+#include <iostream>
 using namespace std;
 
 // Why Circular linked lists?
@@ -14,10 +14,9 @@ struct CLLNode
         this->data = data;
         this->next = this;
     }
-}
+};
 
-int
-CLLCounting(CLLNode *head)
+int CLLCounting(CLLNode *head)
 {
     int count = 0;
     CLLNode *curr = head;
@@ -27,7 +26,7 @@ CLLCounting(CLLNode *head)
     }
     do
     {
-        cout << "%d" << curr->data;
+        cout << curr->data;
         curr = curr->next;
         count++;
     } while (curr != head);
@@ -36,8 +35,7 @@ CLLCounting(CLLNode *head)
 
 void CLLInsertAtEnd(CLLNode **head, int data)
 {
-    CLLNode *temp, *newNode = new CLLNode();
-    newNode->data = data;
+    CLLNode *temp, *newNode = new CLLNode(data);
     temp = *head;
     while (temp->next != *head)
     {
@@ -81,7 +79,7 @@ void CLLDeleteLast(CLLNode **head)
         curr = curr->next;
     }
     temp->next = curr->next;
-    free(current);
+    free(curr);
     return;
 }
 void CLLDeleteFirst(CLLNode **head)
@@ -96,14 +94,14 @@ void CLLDeleteFirst(CLLNode **head)
         curr = curr->next;
     }
     // 4. update last/tail nodes next pointer to point to next node of head.
-    curr->next = *head->next;
+    curr->next = (*head)->next;
     // 5. move the head pointer to next node
-    *head = *head->next;
+    *head = (*head)->next;
     // 6. free up unlinked node.
     free(temp);
     return;
 }
-void main()
+int main()
 {
 
     return 0;
